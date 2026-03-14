@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | KE0274 PEFA Mfangano CDC</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Essential CSS (Animations & Responsive require this block) -->
+<style>
+@keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal-on-scroll.revealed { opacity: 1; transform: translateY(0); }
+/* Hover States */
+.logo:hover { color: #009FE3 !important; }
+.nav-link:hover, .nav-link.active { color: #009FE3 !important; border-bottom-color: #009FE3 !important; }
+.mission-card:hover, .dev-card:hover, .leader-card:hover { transform: translateY(-5px) !important; box-shadow: 0 8px 24px rgba(65, 34, 34, 0.15) !important; }
+.btn-outline:hover { background: #009FE3 !important; color: #FFF5F0 !important; }
+.hamburger:hover { color: #009FE3 !important; transform: scale(1.1) !important; }
+.back-to-top:hover { background: #007bb0 !important; transform: translateY(-3px) !important; }
+/* Mobile Responsive */
+@media (max-width: 900px) {
+.intro-grid, .mission-grid, .footer-content { grid-template-columns: 1fr !important; }
+.intro-image { order: -1 !important; }
+}
+@media (max-width: 768px) {
+.hamburger { display: block !important; }
+.nav-links {
+position: fixed !important; top: 80px !important; left: -100% !important;
+width: 100% !important; height: calc(100vh - 80px) !important;
+background: #FDF6F0 !important; flex-direction: column !important;
+padding: 2rem !important; transition: left 0.3s ease !important;
+box-shadow: 0 8px 24px rgba(65, 34, 34, 0.18) !important;
+}
+.nav-links.active { left: 0 !important; }
+.nav-link {
+font-size: 1.25rem !important; padding: 1rem 0 !important;
+border-bottom: 1px solid #E8D5C4 !important; width: 100% !important;
+text-align: center !important;
+}
+.hero-content { text-align: center !important; }
+.section { padding: 3rem 0 !important; }
+}
+/* Accessibility */
+.skip-link:focus, .nav-link:focus-visible, .hamburger:focus-visible, .back-to-top:focus-visible {
+outline: 3px solid #009FE3 !important; outline-offset: 2px !important;
+}
+/* Smooth Scroll */
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+</style>
+</head>
+<body style="font-family: 'Poppins', sans-serif; color: #412222; line-height: 1.6; background: #FDF6F0; margin: 0; padding: 0; overflow-x: hidden;">
+
+<!-- Skip Link for Accessibility -->
+<a href="#main-content" class="skip-link" style="position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: #009FE3; color: #FFF5F0; padding: 0.5rem 1rem; border-radius: 6px; z-index: 9999; transition: top 0.15s ease;">Skip to main content</a>
+
+<!-- Navigation -->
+<header class="header" style="background: #FFF5F0; box-shadow: 0 2px 4px rgba(65, 34, 34, 0.08); position: sticky; top: 0; z-index: 1000; transition: box-shadow 0.3s ease;">
+    <nav class="navbar" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; max-width: 1200px; margin: 0 auto;">
+        <!-- Logo -->
+        <a href="index.html" class="logo" style="font-family: 'Merriweather', serif; font-size: 1.25rem; font-weight: 700; color: #412222; text-decoration: none; display: flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease;">
+            KE0274 PEFA Mfangano CDC<span style="color: #009FE3; font-size: 1.5rem; line-height: 1;">.</span>
+        </a>
+        <!-- Nav Links -->
+        <div class="nav-links" style="display: flex; gap: 2rem; align-items: center;">
+            <a href="index.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease;">Home</a>
+            <a href="about us.html" class="nav-link active" style="color: #009FE3; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid #009FE3; transition: all 0.15s ease;">About Us</a>
+            <a href="programs.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease;">Programs</a>
+            <a href="gallery.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease;">Gallery</a>
+            <a href="contact.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease;">Contact</a>
+        </div>
+        <!-- Hamburger (Mobile) -->
+        <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" style="display: none; font-size: 1.5rem; color: #412222; cursor: pointer; padding: 0.5rem; background: none; border: none; transition: transform 0.15s ease;">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+    </nav>
+</header>
+
+<!-- Main Content -->
+<main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="page-title" style="position: relative; background: linear-gradient(135deg, #009FE3, #007bb0); color: #FFF5F0; padding: 5rem 0; text-align: center; overflow: hidden;">
+        <div class="container hero-content" style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <span class="hero-badge" style="display: inline-block; background: rgba(255, 245, 240, 0.25); padding: 0.25rem 1rem; border-radius: 50px; font-size: 0.875rem; margin-bottom: 1rem;">Who We Are</span>
+            <h1 id="page-title" style="font-family: 'Merriweather', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; margin-bottom: 1rem; color: #FFF5F0; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">About KE0274 PEFA Mfangano CDC</h1>
+            <p class="hero-subtitle" style="color: rgba(255, 245, 240, 0.95); font-size: 1.125rem; max-width: 600px; margin: 0 auto;">
+                Releasing children from poverty in Jesus' Name on Mfangano Island since 2018
+            </p>
+        </div>
+    </section>
+
+    <!-- Historical Background Section -->
+    <section class="section intro-section" aria-labelledby="intro-heading" style="padding: 5rem 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div class="intro-content reveal-on-scroll" style="animation: fadeIn 0.6s ease 0.2s backwards;">
+                <h2 id="intro-heading" style="font-family: 'Merriweather', serif; font-size: 2rem; color: #412222; margin-bottom: 1.5rem; border-left: 4px solid #009FE3; padding-left: 1rem;">Historical Background</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                    <div style="background: #FFF5F0; padding: 2rem; border-radius: 12px; border-top: 4px solid #009FE3;">
+                        <h3 style="color: #009FE3; margin-top: 0;">Our Origin</h3>
+                        <p style="color: #5c3a3a; line-height: 1.8;">
+                            PEFA Mfangano Child Development Centre (CDC) is a Compassion-assisted project located in Homa Bay County, specifically within the newly established Suba Central Sub-County at Sena Centre, within PEFA Cathedral Sena. The CDC is a result of a strategic partnership between Sena PEFA Church and Compassion International Kenya, aimed at addressing the holistic development of children and youth.
+                        </p>
+                    </div>
+                    <div style="background: #FFF5F0; padding: 2rem; border-radius: 12px; border-top: 4px solid #43a047;">
+                        <h3 style="color: #43a047; margin-top: 0;">Formation & Establishment</h3>
+                        <p style="color: #5c3a3a; line-height: 1.8;">
+                            The partnership was formalized through the signing of the first Partnership Agreement on <strong>July 1, 2017</strong>, followed by the official commencement of the program on <strong>August 15, 2017</strong>. PEFA Mfangano CDC was officially established in <strong>2018</strong>. Since its inception, the CDC has been dedicated to transforming lives by catering to the physical, spiritual, socio-economic, and cognitive needs of children and youth within Mfangano Island.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission, Vision & Values -->
+    <section class="section mission-section" aria-labelledby="mission-heading" style="padding: 5rem 0; background: #FFF9F5;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div class="section-header" style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+                <span class="section-tag" style="display: inline-block; background: #E6F7FC; color: #007bb0; padding: 0.25rem 1rem; border-radius: 50px; font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Our Foundation</span>
+                <h2 id="mission-heading" style="font-family: 'Merriweather', serif; font-size: 2rem; color: #412222; margin-bottom: 0.5rem;">Mission, Vision & Values</h2>
+            </div>
+            
+            <div class="mission-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Mission -->
+                <div class="mission-card reveal-on-scroll" style="background: #FFF5F0; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); text-align: center; transition: transform 0.3s, box-shadow 0.3s; animation: fadeIn 0.6s ease 0.2s backwards;">
+                    <div class="mission-icon" style="width: 60px; height: 60px; background: #E6F7FC; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #009FE3; margin: 0 auto 1rem;">
+                        <i class="fas fa-bullseye" aria-hidden="true"></i>
+                    </div>
+                    <h3 style="font-size: 1.25rem; color: #412222; margin-bottom: 0.75rem;">Our Mission</h3>
+                    <p style="font-size: 0.95rem; color: #5c3a3a; line-height: 1.6;">
+                        To holistically release needy children and youth from poverty in Jesus' name. We are dedicated to nurturing every aspect of a child's growth—spiritually, physically, socially, emotionally, and economically—from pregnancy through young adulthood.
+                    </p>
+                </div>
+
+                <!-- Vision -->
+                <div class="mission-card reveal-on-scroll" style="background: #FFF5F0; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); text-align: center; transition: transform 0.3s, box-shadow 0.3s; animation: fadeIn 0.6s ease 0.4s backwards;">
+                    <div class="mission-icon" style="width: 60px; height: 60px; background: #E8F5E9; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #43a047; margin: 0 auto 1rem;">
+                        <i class="fas fa-eye" aria-hidden="true"></i>
+                    </div>
+                    <h3 style="font-size: 1.25rem; color: #412222; margin-bottom: 0.75rem;">Our Vision</h3>
+                    <p style="font-size: 0.95rem; color: #5c3a3a; line-height: 1.6;">
+                        To envision a future where every child grows into a fulfilled Christian adult who knows Christ, makes Him known, and is self-reliant. Our ultimate goal is to empower children and youth to reach their full potential and become self-sustained members of their communities.
+                    </p>
+                </div>
+
+                <!-- Values -->
+                <div class="mission-card reveal-on-scroll" style="background: #FFF5F0; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); text-align: center; transition: transform 0.3s, box-shadow 0.3s; animation: fadeIn 0.6s ease 0.6s backwards;">
+                    <div class="mission-icon" style="width: 60px; height: 60px; background: #FFF3E0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fb8c00; margin: 0 auto 1rem;">
+                        <i class="fas fa-heart" aria-hidden="true"></i>
+                    </div>
+                    <h3 style="font-size: 1.25rem; color: #412222; margin-bottom: 0.75rem;">Core Values</h3>
+                    <ul style="text-align: left; padding: 0 1rem; margin: 0; list-style: none; font-size: 0.95rem; color: #5c3a3a; line-height: 1.8;">
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #43a047; margin-right: 8px;"></i> Integrity & Stewardship</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #43a047; margin-right: 8px;"></i> Love for All</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #43a047; margin-right: 8px;"></i> Attitude of Gratitude</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: #43a047; margin-right: 8px;"></i> Unwavering Commitment</li>
+                        <li><i class="fas fa-check" style="color: #43a047; margin-right: 8px;"></i> Dedication & Determination</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Activities -->
+    <section class="section development-section" aria-labelledby="development-heading" style="padding: 5rem 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div class="section-header" style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+                <span class="section-tag" style="display: inline-block; background: #E6F7FC; color: #007bb0; padding: 0.25rem 1rem; border-radius: 50px; font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">Our Approach</span>
+                <h2 id="development-heading" style="font-family: 'Merriweather', serif; font-size: 2rem; color: #412222; margin-bottom: 0.5rem;">Program Activities & Objectives</h2>
+                <p style="font-size: 1.125rem; color: #7a5252;">We aim to achieve four key child development outcomes</p>
+            </div>
+
+            <div class="development-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <article class="dev-card reveal-on-scroll" style="text-align: center; padding: 2rem; border: 1px solid #E8D5C4; border-radius: 12px; transition: all 0.3s; background: #FFF5F0; animation: fadeIn 0.6s ease 0.2s backwards;">
+                    <div class="dev-icon" style="font-size: 2rem; color: #009FE3; margin-bottom: 1rem;"><i class="fas fa-bible" aria-hidden="true"></i></div>
+                    <h3 style="font-size: 1.25rem; color: #412222; margin-bottom: 0.5rem;">Spiritual</h3>
+                    <p style="font-size: 0.95rem; color: #5c3a3a;">Nurturing children in Christian teachings and discipleship.</p>
+                </article>
+                <article class="dev-card reveal-on-scroll" style="text-align: center; padding: 2rem; border: 1px solid #E8D5C4; border-radius: 12px; transition: all 0.3s; background: #FFF5F0; animation: fadeIn 0.6s ease 0.4s backwards;">
+                    <div class="dev-icon" style="font-size: 2rem; color: #009FE3; margin-bottom: 1rem;"><i class="fas fa-heartbeat" aria-hidden="true"></i></div>
+                    <h3 style="font-size: 1.25rem; color: #412222; margin-bottom: 0.5rem;">Physical</h3>
+                    <p style="font-size: 0.95rem; color: #5c3a3a;">Providing healthcare, supplemental nutrition, and health education.</p>
+                </article>
+                <article class="dev-card reveal-on-scroll" style="text-align: center; padding: 2rem; border: 1px solid #E8D5C4; border-radius: 12px; transition: all 0.3s; background: #FFF5F0; animation: fadeIn 0.6s ease 0.6s backwards;">
+                    <div class="dev-icon" style="font-size: 2rem; color: #009FE3; margin-bottom: 1rem;"><i class="fas fa-brain" aria-hidden="true"></i></div>
+                    <h3 style="font-size: 1.25rem; color: #412222; margin-bottom: 0.5rem;">Cognitive</h3>
+                    <p style="font-size: 0.95rem; color: #5c3a3a;">Ensuring access to quality education and life-skills training.</p>
+                </article>
+                <article class="dev-card reveal-on-scroll" style="text-align: center; padding: 2rem; border: 1px solid #E8D5C4; border-radius: 12px; transition: all 0.3s; background: #FFF5F0; animation: fadeIn 0.6s ease 0.8s backwards;">
+                    <div class="dev-icon" style="font-size: 2rem; color: #009FE3; margin-bottom: 1rem;"><i class="fas fa-user-friends" aria-hidden="true"></i></div>
+                    <h3 style="font-size: 1.25rem; color: #412222; margin-bottom: 0.5rem;">Socio-Emotional</h3>
+                    <p style="font-size: 0.95rem; color: #5c3a3a;">Creating a safe, loving environment that fosters self-confidence.</p>
+                </article>
+            </div>
+
+            <!-- Additional Programs Note -->
+            <div style="margin-top: 3rem; background: #E6F7FC; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #007bb0;">
+                <p style="color: #007bb0; margin: 0; font-size: 0.95rem;">
+                    <i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i>
+                    <strong>Note:</strong> The CDC enrolls children as early as age three. Additionally, it supports women and caregiver empowerment, livelihood promotion, and environmental conservation. Pregnant women can enroll in the <strong>Survival Program</strong> from the second trimester.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth & Impact Stats -->
+    <section class="section stats-section" style="padding: 5rem 0; background: linear-gradient(135deg, #412222, #5c3a3a); color: #FFF5F0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; text-align: center;">
+            <h2 style="font-family: 'Merriweather', serif; margin-bottom: 3rem; color: #009FE3;">Growth & Impact</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; margin-bottom: 2rem;">
+                <div>
+                    <div style="font-size: 3rem; font-weight: 700; color: #FFF5F0;">360</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px;">Total Children</div>
+                </div>
+                <div>
+                    <div style="font-size: 3rem; font-weight: 700; color: #FFF5F0;">343</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px;">Ages 3-18 Years</div>
+                </div>
+                <div>
+                    <div style="font-size: 3rem; font-weight: 700; color: #FFF5F0;">40</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px;">Infants (Survival)</div>
+                </div>
+            </div>
+            <p style="max-width: 800px; margin: 0 auto; line-height: 1.8; opacity: 0.9;">
+                Initially enrolling 300 beneficiaries, our growth highlights the positive impact on the local community. We collaborate with partners to enhance livelihoods in agriculture, entrepreneurship, water, sanitation, and environmental conservation.
+            </p>
+        </div>
+    </section>
+
+    <!-- Commitment Section -->
+    <section class="section commitment-section" aria-labelledby="commitment-heading" style="padding: 5rem 0;">
+        <div class="container" style="max-width: 800px; margin: 0 auto; padding: 0 20px; text-align: center;">
+            <h2 id="commitment-heading" style="font-family: 'Merriweather', serif; color: #412222; margin-bottom: 1.5rem;">Commitment to Sustainable Development</h2>
+            <p style="color: #5c3a3a; line-height: 1.8; font-size: 1.05rem; margin-bottom: 2rem;">
+                PEFA Mfangano CDC remains committed to making a lasting difference in the lives of children and youth throughout Mfangano Island. Through its structured programs and unwavering dedication, the CDC continues to provide a nurturing environment where children can grow, learn, and thrive, ultimately becoming self-reliant, responsible, and Christ-centered adults.
+            </p>
+            <div style="background: #FFF5F0; padding: 2rem; border-radius: 12px; border: 1px solid #E8D5C4;">
+                <p style="color: #009FE3; font-weight: 600; margin: 0; font-size: 1.1rem;">
+                    "The partnership between PEFA Mfangano Church and Compassion International Kenya serves as a beacon of hope for vulnerable children and their families."
+                </p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer" style="background: #412222; color: #E8D5C4; padding: 3rem 0 1.5rem;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <div class="footer-content" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #5c3a3a;">
+            <div class="footer-info">
+                <h4 style="color: #FFF5F0; margin-bottom: 0.5rem; font-size: 1.1rem;">PEFA Mfangano CDC</h4>
+                <p style="margin-bottom: 0.25rem;">KE0274 • Compassion International Kenya</p>
+                <p style="margin-bottom: 0.25rem;">Mfangano Island, Homa Bay County</p>
+            </div>
+            <div class="footer-contact">
+                <p style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;"><i class="fas fa-phone" style="color: #009FE3;"></i> +254 738677867</p>
+                <p style="display: flex; align-items: center; gap: 0.5rem;"><i class="fas fa-envelope" style="color: #009FE3;"></i> ke027400104alfred@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom" style="text-align: center; padding-top: 1.5rem; border-top: 1px solid #5c3a3a; font-size: 0.875rem; color: #7a5252;">
+            <p>&copy; <span id="current-year">2024</span> PEFA Mfangano CDC. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" style="position: fixed; bottom: 2rem; right: 2rem; width: 45px; height: 45px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(20px); transition: all 0.3s ease; z-index: 999;">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<!-- JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ===== Mobile Menu Toggle =====
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const icon = hamburger?.querySelector('i');
+    
+    hamburger?.addEventListener('click', function() {
+        const isActive = navLinks?.classList.toggle('active');
+        hamburger?.classList.toggle('active');
+        hamburger?.setAttribute('aria-expanded', isActive);
+        if (icon) {
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        }
+        document.body.style.overflow = isActive ? 'hidden' : '';
+    });
+
+    navLinks?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() {
+            navLinks?.classList.remove('active');
+            hamburger?.classList.remove('active');
+            hamburger?.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+    });
+
+    // ===== Scroll Effects =====
+    const header = document.querySelector('.header');
+    window.addEventListener('scroll', function() {
+        if (header && window.scrollY > 50) {
+            header.style.boxShadow = '0 4px 12px rgba(65, 34, 34, 0.12)';
+        } else if (header) {
+            header.style.boxShadow = '0 2px 4px rgba(65, 34, 34, 0.08)';
+        }
+    }, { passive: true });
+
+    // ===== Scroll Animations =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+    // ===== Back to Top =====
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', function() {
+        if (backToTop) {
+            if (window.scrollY > 500) {
+                backToTop.style.opacity = '1';
+                backToTop.style.visibility = 'visible';
+                backToTop.style.transform = 'translateY(0)';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.visibility = 'hidden';
+                backToTop.style.transform = 'translateY(20px)';
+            }
+        }
+    }, { passive: true });
+
+    backToTop?.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ===== Dynamic Year =====
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    
+    console.log('✅ About Page Loaded Successfully');
+});
+</script>
+</body>
+</html>

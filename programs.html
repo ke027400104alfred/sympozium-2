@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Programs | KE0274 PEFA Mfangano CDC</title>
+    
+    <!-- Google Fonts - Fixed URL -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons - Fixed URL -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Animations & Responsive (Required in <style> - cannot be inlined) -->
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal-on-scroll.revealed { opacity: 1; transform: translateY(0); }
+        .hidden { display: none !important; }
+        
+        /* Hover States (cannot be inlined) */
+        .logo:hover { color: #009FE3 !important; }
+        .nav-link:hover, .nav-link.active { color: #009FE3 !important; border-bottom-color: #009FE3 !important; }
+        .program-card:hover { transform: translateY(-8px) !important; box-shadow: 0 20px 40px rgba(65, 34, 34, 0.15) !important; }
+        .program-card:hover .program-image img { transform: scale(1.05) !important; }
+        .btn-outline:hover { background: #009FE3 !important; color: #FFF5F0 !important; }
+        .hamburger:hover { color: #009FE3 !important; transform: scale(1.1) !important; }
+        .back-to-top:hover { background: #007bb0 !important; transform: translateY(-3px) !important; }
+        .toggle-details:hover { color: #009FE3 !important; }
+        .benefits-list li:hover { transform: translateX(5px) !important; color: #009FE3 !important; }
+        
+        /* Mobile Responsive (cannot be inlined) */
+        @media (max-width: 1024px) {
+            .program-card { grid-template-columns: 1fr !important; }
+            .program-image { min-height: 250px !important; }
+            .hero-stats { flex-direction: column !important; gap: 1.5rem !important; }
+        }
+        @media (max-width: 768px) {
+            .hamburger { display: block !important; }
+            .nav-links {
+                position: fixed !important; top: 80px !important; left: -100% !important;
+                width: 100% !important; height: calc(100vh - 80px) !important;
+                background: #FDF6F0 !important; flex-direction: column !important;
+                padding: 2rem !important; transition: left 0.3s ease !important;
+                box-shadow: 0 8px 24px rgba(65, 34, 34, 0.18) !important;
+            }
+            .nav-links.active { left: 0 !important; }
+            .nav-link {
+                font-size: 1.25rem !important; padding: 1rem 0 !important;
+                border-bottom: 1px solid #E8D5C4 !important; width: 100% !important;
+                text-align: center !important;
+            }
+            .hero-content { text-align: center !important; }
+            .section-padding { padding: 3rem 0 !important; }
+            .comparison-table-wrapper { overflow-x: auto !important; }
+            .centers-grid { grid-template-columns: 1fr !important; }
+        }
+        @media (max-width: 480px) {
+            .programs-hero h1 { font-size: 2rem !important; }
+            .hero-subtitle { font-size: 1rem !important; }
+            .program-content { padding: 1.5rem !important; }
+        }
+        
+        /* Accessibility */
+        .skip-link:focus, .nav-link:focus-visible, .hamburger:focus-visible, .back-to-top:focus-visible, .toggle-details:focus-visible {
+            outline: 3px solid #009FE3 !important; outline-offset: 2px !important;
+        }
+        
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    </style>
+</head>
+<body style="font-family: 'Poppins', sans-serif; color: #412222; line-height: 1.6; background: #FDF6F0; margin: 0; padding: 0; overflow-x: hidden;">
+
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link" style="position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: #009FE3; color: #FFF5F0; padding: 0.5rem 1rem; border-radius: 6px; z-index: 9999; transition: top 0.15s ease; font-weight: 500;">Skip to main content</a>
+
+    <!-- Navigation with Inline CSS -->
+    <header class="header" style="background: #FFF5F0; box-shadow: 0 2px 4px rgba(65, 34, 34, 0.08); position: sticky; top: 0; z-index: 1000; transition: box-shadow 0.3s ease;">
+        <nav class="navbar" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; max-width: 1200px; margin: 0 auto;">
+            
+            <!-- Logo -->
+            <a href="#home" class="logo" style="font-family: 'Merriweather', serif; font-size: 1.25rem; font-weight: 700; color: #412222; text-decoration: none; display: flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease;">
+                KE0274 PEFA Mfangano CDC<span style="color: #009FE3; font-size: 1.5rem; line-height: 1;">.</span>
+            </a>
+            
+            <!-- Nav Links -->
+            <div class="nav-links" style="display: flex; gap: 2rem; align-items: center;">
+                <a href="index.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">Home</a>
+                <a href="about us.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">About Us</a>
+                <a href="programs.html" class="nav-link active" style="color: #009FE3; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid #009FE3; transition: all 0.15s ease; position: relative;">Programs</a>
+                <a href="gallery.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">Gallery</a>
+                <a href="contact.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">Contact</a>
+            </div>
+            
+            <!-- Hamburger (Mobile) -->
+            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" style="display: none; font-size: 1.5rem; color: #412222; cursor: pointer; padding: 0.5rem; background: none; border: none; transition: transform 0.15s ease;">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        
+        <!-- Hero Section -->
+        <section class="programs-hero" aria-labelledby="programs-heading" style="position: relative; min-height: 70vh; display: flex; align-items: center; padding: 5rem 0; background: linear-gradient(135deg, #009FE3 0%, #007bb0 100%); color: #FFF5F0; overflow: hidden;">
+            <div class="hero-bg" style="position: absolute; inset: 0;">
+                <div class="hero-pattern" style="position: absolute; inset: 0; background-image: url(&quot;image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23fff5f0' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E&quot;);"></div>
+                <div class="hero-gradient" style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 159, 227, 0.95), rgba(0, 123, 176, 0.98));"></div>
+            </div>
+            
+            <div class="container hero-content" style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 20px; text-align: center;">
+                <span class="hero-badge" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 245, 240, 0.25); padding: 0.25rem 1rem; border-radius: 50px; font-size: 0.875rem; margin-bottom: 1.5rem; animation: fadeIn 0.6s ease forwards;">
+                    <i class="fas fa-seedling" style="color: #FDB913;" aria-hidden="true"></i>
+                    Transforming Lives Since 2018
+                </span>
+                <h1 id="programs-heading" style="font-family: 'Merriweather', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; margin-bottom: 1rem; color: #FFF5F0; text-shadow: 0 2px 10px rgba(0,0,0,0.2); animation: fadeIn 0.6s ease 0.2s forwards;">Our Programs</h1>
+                <p class="hero-subtitle" style="font-size: 1.125rem; opacity: 0.95; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto; animation: fadeIn 0.6s ease 0.4s forwards;">
+                    Compassion International's holistic approach to child development through five integrated programs
+                </p>
+                <div class="hero-stats" style="display: flex; justify-content: center; gap: 3rem; padding: 1.5rem 0; border-top: 1px solid rgba(255, 245, 240, 0.3); border-bottom: 1px solid rgba(255, 245, 240, 0.3); flex-wrap: wrap; animation: fadeIn 0.6s ease 0.6s forwards;">
+                    <div class="stat" style="text-align: center; min-width: 120px;">
+                        <span class="stat-number" data-target="5" style="display: block; font-family: 'Merriweather', serif; font-size: 2.5rem; font-weight: 800; color: #FDB913; margin-bottom: 0.25rem; line-height: 1;">0</span>
+                        <span class="stat-label" style="font-size: 0.875rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.05em;">Core Programs</span>
+                    </div>
+                    <div class="stat" style="text-align: center; min-width: 120px;">
+                        <span class="stat-number" style="display: block; font-family: 'Merriweather', serif; font-size: 2.5rem; font-weight: 800; color: #FDB913; margin-bottom: 0.25rem; line-height: 1;">347+</span>
+                        <span class="stat-label" style="font-size: 0.875rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.05em;">Children Served</span>
+                    </div>
+                    <div class="stat" style="text-align: center; min-width: 120px;">
+                        <span class="stat-number" style="display: block; font-family: 'Merriweather', serif; font-size: 2.5rem; font-weight: 800; color: #FDB913; margin-bottom: 0.25rem; line-height: 1;">98%</span>
+                        <span class="stat-label" style="font-size: 0.875rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.05em;">Success Rate</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Grid -->
+        <section class="programs-grid section-padding" id="programs-section" style="padding: 5rem 0; background: #FFF9F5;">
+            <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+                
+                <!-- Program 1: Child Sponsorship -->
+                <article class="program-card featured reveal-on-scroll" data-category="children" tabindex="0" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; background: #FFF5F0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); margin-bottom: 2rem; transition: transform 0.3s, box-shadow 0.3s; border: 2px solid #009FE3; position: relative; animation: fadeIn 0.6s ease 0.2s backwards;">
+              
+                    
+                   
+                    <div class="program-content" style="padding: 2rem; display: flex; flex-direction: column;">
+                        <div class="program-icon" style="width: 60px; height: 60px; background: linear-gradient(135deg, #E6F7FC, #33b5e5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #009FE3; margin-bottom: 1rem;">
+                            <i class="fas fa-hands-holding-child" aria-hidden="true" style="color: #412222;"></i>
+                        </div>
+                        <h2 style="font-family: 'Merriweather', serif; font-size: 1.25rem; color: #412222; margin-bottom: 0.25rem;">Child Sponsorship Program</h2>
+                        <p class="program-subtitle" style="color: #009FE3; font-weight: 600; font-size: 0.875rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Child & Youth Development</p>
+                        <p class="program-description" style="color: #5c3a3a; line-height: 1.7; margin-bottom: 1.5rem;">
+                            Our flagship program providing holistic care to help children break free from poverty 
+                            and reach their God-given potential.
+                        </p>
+                        
+                        <div class="program-details">
+                            <h3 style="font-size: 1rem; font-weight: 600; color: #412222; margin-bottom: 0.5rem;">What We Provide:</h3>
+                            <ul class="benefits-list" style="list-style: none; padding: 0; margin: 0;">
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>School fees & educational materials</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Tutoring & vocational skills training</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Regular health checkups & nutrition</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Mentorship & life skills development</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Social & emotional support</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Spiritual teaching & counseling</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="program-goal" style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 1rem; background: #E6F7FC; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <i class="fas fa-bullseye" style="color: #007bb0; font-size: 1.125rem; margin-top: 3px;" aria-hidden="true"></i>
+                            <p style="font-size: 0.95rem; color: #5c3a3a; margin: 0;"><strong>Goal:</strong> Help children grow physically, mentally, socially, and spiritually until they become independent, self-sufficient adults.</p>
+                        </div>
+                        
+                        <!-- Expandable Details -->
+                        <div class="program-expanded hidden" style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #E8D5C4;">
+                            <div class="expanded-content">
+                                <h4 style="font-size: 1rem; color: #412222; margin-bottom: 0.5rem;">How It Works:</h4>
+                                <ol class="steps-list" style="list-style: none; padding: 0; margin: 0; counter-reset: step;">
+                                    <li style="position: relative; padding-left: 2rem; margin-bottom: 0.5rem; color: #5c3a3a; font-size: 0.95rem;"><strong style="position: absolute; left: 0; top: 0; width: 24px; height: 24px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600;">1</strong>Child enrolled through local church partnership</li>
+                                    <li style="position: relative; padding-left: 2rem; margin-bottom: 0.5rem; color: #5c3a3a; font-size: 0.95rem;"><strong style="position: absolute; left: 0; top: 0; width: 24px; height: 24px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600;">2</strong>Family needs evaluated by social workers</li>
+                                    <li style="position: relative; padding-left: 2rem; margin-bottom: 0.5rem; color: #5c3a3a; font-size: 0.95rem;"><strong style="position: absolute; left: 0; top: 0; width: 24px; height: 24px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600;">3</strong>Child matched with a sponsor worldwide</li>
+                                    <li style="position: relative; padding-left: 2rem; margin-bottom: 0.5rem; color: #5c3a3a; font-size: 0.95rem;"><strong style="position: absolute; left: 0; top: 0; width: 24px; height: 24px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600;">4</strong>Regular programs at the CDC (education, health, spiritual)</li>
+                                    <li style="position: relative; padding-left: 2rem; margin-bottom: 0.5rem; color: #5c3a3a; font-size: 0.95rem;"><strong style="position: absolute; left: 0; top: 0; width: 24px; height: 24px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600;">5</strong>Letters, photos, and visits build relationships</li>
+                                    <li style="position: relative; padding-left: 2rem; color: #5c3a3a; font-size: 0.95rem;"><strong style="position: absolute; left: 0; top: 0; width: 24px; height: 24px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600;">6</strong>Youth complete program as empowered young adults</li>
+                                </ol>
+                                <a href="child-registration.html" class="link-arrow" style="color: #009FE3; font-weight: 600; font-size: 0.875rem; display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 1rem; transition: gap 0.2s ease;">Check Eligibility <i class="fas fa-arrow-right" aria-hidden="true" style="transition: transform 0.2s ease;"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Program 2: Survival Program -->
+                <article class="program-card reveal-on-scroll" data-category="mothers" tabindex="0" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; background: #FFF5F0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); margin-bottom: 2rem; transition: transform 0.3s, box-shadow 0.3s; animation: fadeIn 0.6s ease 0.4s backwards;">
+                    <div class="program-content" style="padding: 2rem; display: flex; flex-direction: column;">
+                        <div class="program-icon" style="width: 60px; height: 60px; background: linear-gradient(135deg, #E8F5E9, #43a047); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #43a047; margin-bottom: 1rem;">
+                            <i class="fas fa-baby-carriage" aria-hidden="true" style="color: #412222;"></i>
+                        </div>
+                        <h2 style="font-family: 'Merriweather', serif; font-size: 1.25rem; color: #412222; margin-bottom: 0.25rem;">Survival Program</h2>
+                        <p class="program-subtitle" style="color: #43a047; font-weight: 600; font-size: 0.875rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Mother & Baby Care</p>
+                        <p class="program-description" style="color: #5c3a3a; line-height: 1.7; margin-bottom: 1.5rem;">
+                            Critical support for pregnant mothers and infants to ensure healthy beginnings 
+                            and reduce maternal and infant mortality.
+                        </p>
+                        
+                        <div class="program-details">
+                            <h3 style="font-size: 1rem; font-weight: 600; color: #412222; margin-bottom: 0.5rem;">Services Include:</h3>
+                            <ul class="benefits-list" style="list-style: none; padding: 0; margin: 0;">
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Prenatal care & health education</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Nutrition support for mothers & babies</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Safe delivery guidance & referrals</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Postnatal healthcare & monitoring</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Parenting education & support groups</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Immunization tracking & support</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="program-goal" style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 1rem; background: #E8F5E9; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <i class="fas fa-bullseye" style="color: #2e7d32; font-size: 1.125rem; margin-top: 3px;" aria-hidden="true"></i>
+                            <p style="font-size: 0.95rem; color: #5c3a3a; margin: 0;"><strong>Goal:</strong> Reduce infant and maternal deaths and give every baby a healthy, strong start in life.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Program 3: Leadership Development -->
+                <article class="program-card reveal-on-scroll" data-category="youth" tabindex="0" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; background: #FFF5F0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); margin-bottom: 2rem; transition: transform 0.3s, box-shadow 0.3s; border-left: 4px solid #FDB913; animation: fadeIn 0.6s ease 0.6s backwards;">
+                   
+                    
+                    <div class="program-content" style="padding: 2rem; display: flex; flex-direction: column;">
+                        <div class="program-icon" style="width: 60px; height: 60px; background: linear-gradient(135deg, #FFF3E0, #ffb74d); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fb8c00; margin-bottom: 1rem;">
+                            <i class="fas fa-user-graduate" aria-hidden="true" style="color: #412222;"></i>
+                        </div>
+                        <h2 style="font-family: 'Merriweather', serif; font-size: 1.25rem; color: #412222; margin-bottom: 0.25rem;">Leadership Development Program</h2>
+                        <p class="program-subtitle" style="color: #fb8c00; font-weight: 600; font-size: 0.875rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">University Scholarships & Mentorship</p>
+                        <p class="program-description" style="color: #5c3a3a; line-height: 1.7; margin-bottom: 1.5rem;">
+                            Advanced support for exceptional youth who have completed the Child Development Program, 
+                            preparing them to become community leaders.
+                        </p>
+                        
+                        <div class="program-details">
+                            <h3 style="font-size: 1rem; font-weight: 600; color: #412222; margin-bottom: 0.5rem;">What We Offer:</h3>
+                            <ul class="benefits-list" style="list-style: none; padding: 0; margin: 0;">
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Full/partial university scholarships</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Leadership & character training</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Career mentoring & internship placement</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Professional skills development</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Networking with global leaders</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Community project funding</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="program-goal" style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 1rem; background: #FFF3E0; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <i class="fas fa-bullseye" style="color: #e5a812; font-size: 1.125rem; margin-top: 3px;" aria-hidden="true"></i>
+                            <p style="font-size: 0.95rem; color: #5c3a3a; margin: 0;"><strong>Goal:</strong> Prepare young people to become transformative leaders who uplift their communities and nations.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Program 4: Complementary Interventions -->
+                <article class="program-card reveal-on-scroll" data-category="community" tabindex="0" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; background: #FFF5F0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); margin-bottom: 2rem; transition: transform 0.3s, box-shadow 0.3s; animation: fadeIn 0.6s ease 0.8s backwards;">
+                    <div class="program-content" style="padding: 2rem; display: flex; flex-direction: column;">
+                        <div class="program-icon" style="width: 60px; height: 60px; background: linear-gradient(135deg, #E8D5C4, #D4B8A8); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #9c27b0; margin-bottom: 1rem;">
+                            <i class="fas fa-hands-helping" aria-hidden="true" style="color: #412222;"></i>
+                        </div>
+                        <h2 style="font-family: 'Merriweather', serif; font-size: 1.25rem; color: #412222; margin-bottom: 0.25rem;">Complementary Interventions</h2>
+                        <p class="program-subtitle" style="color: #9c27b0; font-weight: 600; font-size: 0.875rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Community Development Projects</p>
+                        <p class="program-description" style="color: #5c3a3a; line-height: 1.7; margin-bottom: 1.5rem;">
+                            Additional programs that strengthen families and communities, creating an environment 
+                            where children can thrive.
+                        </p>
+                        
+                        <div class="program-details">
+                            <h3 style="font-size: 1rem; font-weight: 600; color: #412222; margin-bottom: 0.5rem;">Project Examples:</h3>
+                            <ul class="benefits-list" style="list-style: none; padding: 0; margin: 0;">
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Clean water & sanitation projects</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Food security & agricultural training</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Income-generating activities for parents</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Environmental conservation projects</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Health programs (malaria, HIV education)</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Financial literacy & savings groups</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="program-goal" style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 1rem; background: #F5E6D3; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <i class="fas fa-bullseye" style="color: #7b1fa2; font-size: 1.125rem; margin-top: 3px;" aria-hidden="true"></i>
+                            <p style="font-size: 0.95rem; color: #5c3a3a; margin: 0;"><strong>Goal:</strong> Address root causes of poverty by empowering entire families and communities toward sustainable development.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Program 5: Emergency Response -->
+                <article class="program-card reveal-on-scroll" data-category="emergency" tabindex="0" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; background: #FFF5F0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); margin-bottom: 2rem; transition: transform 0.3s, box-shadow 0.3s; border-left: 4px solid #D32F2F; animation: fadeIn 0.6s ease 1s backwards;">
+                    <div class="program-badge urgent" style="position: absolute; top: 1rem; left: 1rem; background: #D32F2F; color: #FFF5F0; padding: 0.25rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; z-index: 2;">Emergency</div>
+                    
+                    <div class="program-content" style="padding: 2rem; display: flex; flex-direction: column;">
+                        <div class="program-icon" style="width: 60px; height: 60px; background: linear-gradient(135deg, #FFEBEE, #ef9a9a); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #D32F2F; margin-bottom: 1rem;">
+                            <i class="fas fa-truck-medical" aria-hidden="true" style="color: #412222;"></i>
+                        </div>
+                        <h2 style="font-family: 'Merriweather', serif; font-size: 1.25rem; color: #412222; margin-bottom: 0.25rem;">Emergency & Disaster Response</h2>
+                        <p class="program-subtitle" style="color: #D32F2F; font-weight: 600; font-size: 0.875rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Crisis Relief & Recovery</p>
+                        <p class="program-description" style="color: #5c3a3a; line-height: 1.7; margin-bottom: 1.5rem;">
+                            Rapid response when disasters strike—providing immediate relief and long-term recovery 
+                            support for vulnerable children and families.
+                        </p>
+                        
+                        <div class="program-details">
+                            <h3 style="font-size: 1rem; font-weight: 600; color: #412222; margin-bottom: 0.5rem;">When Disasters Happen:</h3>
+                            <ul class="benefits-list" style="list-style: none; padding: 0; margin: 0;">
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Emergency food, water & shelter</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Medical aid & disease prevention</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Psychosocial support for trauma</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Child protection for orphans & vulnerable</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease; border-bottom: 1px dashed #E8D5C4;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Disaster recovery & rebuilding</span></li>
+                                <li style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.95rem; color: #5c3a3a; transition: all 0.2s ease;"><i class="fas fa-check" style="color: #43a047; font-size: 0.875rem; margin-top: 4px; flex-shrink: 0;" aria-hidden="true"></i><span>Livelihood restoration support</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="program-goal" style="display: flex; align-items: flex-start; gap: 0.5rem; padding: 1rem; background: #FFEBEE; border-radius: 8px; margin-bottom: 1.5rem;">
+                            <i class="fas fa-bullseye" style="color: #c62828; font-size: 1.125rem; margin-top: 3px;" aria-hidden="true"></i>
+                            <p style="font-size: 0.95rem; color: #5c3a3a; margin: 0;"><strong>Goal:</strong> Protect children during crises and help communities recover stronger, ensuring no child is left behind.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Program Comparison Table -->
+        <section class="program-comparison section-padding" style="padding: 5rem 0; background: #FFF9F5;">
+            <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+                <div class="section-header" style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+                    <h2 class="section-title" style="font-family: 'Merriweather', serif; font-size: 2rem; color: #412222; margin-bottom: 0.5rem;">Program Overview</h2>
+                    <p class="section-subtitle" style="font-size: 1.125rem; color: #7a5252;">Quick comparison of our five core programs</p>
+                </div>
+                
+                <div class="comparison-table-wrapper" style="overflow-x: auto; border-radius: 12px; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08);">
+                    <table class="comparison-table" style="width: 100%; border-collapse: collapse; background: #FFF5F0; font-size: 0.95rem;">
+                        <thead>
+                            <tr>
+                                <th style="background: #009FE3; color: #FFF5F0; padding: 1rem; text-align: left; font-weight: 600; position: sticky; top: 0;">Program</th>
+                                <th style="background: #009FE3; color: #FFF5F0; padding: 1rem; text-align: left; font-weight: 600; position: sticky; top: 0;">Who It Helps</th>
+                                <th style="background: #009FE3; color: #FFF5F0; padding: 1rem; text-align: left; font-weight: 600; position: sticky; top: 0;">Key Services</th>
+                                <th style="background: #009FE3; color: #FFF5F0; padding: 1rem; text-align: left; font-weight: 600; position: sticky; top: 0;">Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #E8D5C4;">
+                                <td style="padding: 1rem; color: #5c3a3a;"><strong>Child Sponsorship</strong></td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Children ages 3-22</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Education, Health, Spiritual, Life Skills</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Until self-sufficient</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #E8D5C4;">
+                                <td style="padding: 1rem; color: #5c3a3a;"><strong>Survival Program</strong></td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Pregnant mothers, babies 0-1</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Prenatal care, Nutrition, Parenting ed</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Pregnancy to age 1</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #E8D5C4;">
+                                <td style="padding: 1rem; color: #5c3a3a;"><strong>Leadership Program</strong></td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Exceptional youth 18-25</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">University scholarships, Mentoring</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Through university</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #E8D5C4;">
+                                <td style="padding: 1rem; color: #5c3a3a;"><strong>Complementary</strong></td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Families & communities</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Water, Food security, Income projects</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Project-based</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem; color: #5c3a3a;"><strong>Emergency Response</strong></td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Crisis-affected families</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">Relief aid, Medical, Recovery support</td>
+                                <td style="padding: 1rem; color: #5c3a3a;">As needed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- How Centers Work Section -->
+        <section class="centers-work section-padding" style="padding: 5rem 0;">
+            <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+                <div class="section-header" style="text-align: center; max-width: 700px; margin: 0 auto 3rem;">
+                    <h2 class="section-title" style="font-family: 'Merriweather', serif; font-size: 2rem; color: #412222; margin-bottom: 0.5rem;">How Our Centers Work</h2>
+                    <p class="section-subtitle" style="font-size: 1.125rem; color: #7a5252;">Pefa Mfangano CDC operates through local church partnerships</p>
+                </div>
+                
+                <div class="centers-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div class="center-step reveal-on-scroll" style="text-align: center; padding: 2rem; animation: fadeIn 0.6s ease 0.2s backwards;">
+                        <div class="step-number" style="width: 50px; height: 50px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; margin: 0 auto 1rem;">1</div>
+                        <h3 style="font-size: 1.125rem; color: #412222; margin-bottom: 0.5rem;">Local Church Partnership</h3>
+                        <p style="color: #5c3a3a; font-size: 0.95rem; line-height: 1.7;">Each CDC is hosted by a local church that provides facilities, volunteers, and spiritual foundation.</p>
+                    </div>
+                    <div class="center-step reveal-on-scroll" style="text-align: center; padding: 2rem; animation: fadeIn 0.6s ease 0.4s backwards;">
+                        <div class="step-number" style="width: 50px; height: 50px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; margin: 0 auto 1rem;">2</div>
+                        <h3 style="font-size: 1.125rem; color: #412222; margin-bottom: 0.5rem;">Compassion Support</h3>
+                        <p style="color: #5c3a3a; font-size: 0.95rem; line-height: 1.7;">Compassion International provides funding, training, monitoring, and global sponsor connections.</p>
+                    </div>
+                    <div class="center-step reveal-on-scroll" style="text-align: center; padding: 2rem; animation: fadeIn 0.6s ease 0.6s backwards;">
+                        <div class="step-number" style="width: 50px; height: 50px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; margin: 0 auto 1rem;">3</div>
+                        <h3 style="font-size: 1.125rem; color: #412222; margin-bottom: 0.5rem;">Community Implementation</h3>
+                        <p style="color: #5c3a3a; font-size: 0.95rem; line-height: 1.7;">Local staff and volunteers deliver programs tailored to the specific needs of Mfangano Island.</p>
+                    </div>
+                    <div class="center-step reveal-on-scroll" style="text-align: center; padding: 2rem; animation: fadeIn 0.6s ease 0.8s backwards;">
+                        <div class="step-number" style="width: 50px; height: 50px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; margin: 0 auto 1rem;">4</div>
+                        <h3 style="font-size: 1.125rem; color: #412222; margin-bottom: 0.5rem;">Child & Family Focus</h3>
+                        <p style="color: #5c3a3a; font-size: 0.95rem; line-height: 1.7;">Every decision centers on what's best for the child's holistic development and family stability.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="background: #412222; color: #E8D5C4; padding: 3rem 0 1.5rem;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div class="footer-content" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #5c3a3a;">
+                
+                <div class="footer-info">
+                    <h4 style="color: #FFF5F0; margin-bottom: 0.5rem; font-size: 1.1rem;">Pefa Mfangano CDC</h4>
+                    <p style="margin-bottom: 0.25rem;">KE0274 • Compassion International Kenya</p>
+                    <p style="margin-bottom: 0.25rem;">Mfangano Island, Homa Bay County</p>
+                </div>
+                
+                <div class="footer-contact">
+                    <p style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;"><i class="fas fa-phone" style="color: #009FE3;"></i> +254 738677867</p>
+                    <p style="display: flex; align-items: center; gap: 0.5rem;"><i class="fas fa-envelope" style="color: #009FE3;"></i> ke027400104alfred@gmail.com</p>
+                </div>
+                
+            </div>
+            <div class="footer-bottom" style="text-align: center; padding-top: 1.5rem; border-top: 1px solid #5c3a3a; font-size: 0.875rem; color: #7a5252;">
+                <p>&copy; <span id="current-year">2026</span> Pefa Mfangano CDC. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" style="position: fixed; bottom: 2rem; right: 2rem; width: 45px; height: 45px; background: #009FE3; color: #FFF5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(20px); transition: all 0.3s ease; z-index: 999;">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // ===== Mobile Menu Toggle =====
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const icon = hamburger?.querySelector('i');
+        
+        hamburger?.addEventListener('click', function() {
+            const isActive = navLinks?.classList.toggle('active');
+            hamburger?.classList.toggle('active');
+            hamburger?.setAttribute('aria-expanded', isActive);
+            
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+            document.body.style.overflow = isActive ? 'hidden' : '';
+        });
+        
+        navLinks?.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks?.classList.remove('active');
+                hamburger?.classList.remove('active');
+                hamburger?.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+                if (icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+        
+        // ===== Counter Animation =====
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-target]');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.dataset.target);
+                        const hasPercent = counter.textContent.includes('%');
+                        const hasPlus = counter.textContent.includes('+');
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                counter.textContent = target + (hasPercent ? '%' : hasPlus ? '+' : '');
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = Math.floor(current) + (hasPercent ? '%' : '');
+                            }
+                        }, 16);
+                        
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => observer.observe(counter));
+        }
+        
+        // ===== Scroll Animations =====
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    scrollObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => scrollObserver.observe(el));
+        
+        // ===== Header Scroll Effect =====
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', function() {
+            if (header && window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 12px rgba(65, 34, 34, 0.12)';
+            } else if (header) {
+                header.style.boxShadow = '0 2px 4px rgba(65, 34, 34, 0.08)';
+            }
+        }, { passive: true });
+        
+        // ===== Back to Top =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (backToTop) {
+                if (window.scrollY > 500) {
+                    backToTop.style.opacity = '1';
+                    backToTop.style.visibility = 'visible';
+                    backToTop.style.transform = 'translateY(0)';
+                } else {
+                    backToTop.style.opacity = '0';
+                    backToTop.style.visibility = 'hidden';
+                    backToTop.style.transform = 'translateY(20px)';
+                }
+            }
+        }, { passive: true });
+        
+        backToTop?.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // ===== Expandable Details Toggle =====
+        document.querySelectorAll('.toggle-details').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.program-card');
+                const expanded = card?.querySelector('.program-expanded');
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                
+                this.setAttribute('aria-expanded', !isExpanded);
+                
+                if (expanded) {
+                    expanded.classList.toggle('hidden');
+                    const arrow = this.querySelector('i');
+                    if (arrow) {
+                        arrow.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+                    }
+                    if (!isExpanded) {
+                        expanded.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                }
+            });
+        });
+        
+        // ===== Dynamic Year =====
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+        
+        // ===== Initialize =====
+        animateCounters();
+        
+        console.log('✅ Programs Page Loaded');
+    });
+    </script>
+</body>
+</html>

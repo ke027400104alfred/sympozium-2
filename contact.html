@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | KE0274 PEFA Mfangano CDC</title>
+    
+    <!-- Google Fonts - Fixed URL (removed trailing spaces) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons - Fixed URL (removed trailing spaces) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Animations & Responsive (Required in <style> - cannot be inlined) -->
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        
+        /* Hover States (cannot be inlined) */
+        .logo:hover { color: #009FE3 !important; }
+        .nav-link:hover, .nav-link.active { color: #009FE3 !important; border-bottom-color: #009FE3 !important; }
+        .info-item:hover { transform: translateX(5px) !important; background: #FFF5F0 !important; }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: #009FE3 !important; box-shadow: 0 0 0 3px rgba(0, 159, 227, 0.2) !important; }
+        .btn-white:hover { background: #007bb0 !important; transform: translateY(-2px) !important; }
+        .hamburger:hover { color: #009FE3 !important; transform: scale(1.1) !important; }
+        
+        /* Mobile Responsive (cannot be inlined) */
+        @media (max-width: 768px) {
+            .hamburger { display: block !important; }
+            .nav-links {
+                position: fixed !important; top: 80px !important; left: -100% !important;
+                width: 100% !important; height: calc(100vh - 80px) !important;
+                background: #FDF6F0 !important; flex-direction: column !important;
+                justify-content: center !important; align-items: center !important;
+                gap: 2rem !important; transition: left 0.3s ease !important;
+                box-shadow: 0 8px 24px rgba(65, 34, 34, 0.18) !important;
+                padding: 2rem !important;
+            }
+            .nav-links.active { left: 0 !important; }
+            .nav-link {
+                font-size: 1.25rem !important; padding: 1rem 0 !important;
+                border-bottom: 1px solid #E8D5C4 !important; width: 100% !important;
+                text-align: center !important;
+            }
+            .contact-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
+            .contact-info { order: 2 !important; }
+            .contact-form { order: 1 !important; }
+        }
+        
+        /* Accessibility */
+        .nav-link:focus-visible, .hamburger:focus-visible, .contact-form input:focus-visible, .contact-form textarea:focus-visible, .btn-white:focus-visible {
+            outline: 3px solid #009FE3 !important; outline-offset: 2px !important;
+        }
+        
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    </style>
+</head>
+<body style="font-family: 'Poppins', sans-serif; color: #412222; line-height: 1.6; background: #FDF6F0; margin: 0; padding: 0; overflow-x: hidden;">
+
+    <!-- Navigation with Inline CSS -->
+    <header class="header" style="background: #FFF5F0; box-shadow: 0 2px 4px rgba(65, 34, 34, 0.08); position: sticky; top: 0; z-index: 1000; transition: box-shadow 0.3s ease;">
+        <nav class="navbar" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; max-width: 1200px; margin: 0 auto;">
+            
+            <!-- Logo -->
+            <a href="index.html" class="logo" style="font-family: 'Merriweather', serif; font-size: 1.25rem; font-weight: 700; color: #412222; text-decoration: none; display: flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease;">
+                KE0274 PEFA Mfangano CDC<span style="color: #009FE3; font-size: 1.5rem; line-height: 1;">.</span>
+            </a>
+            
+            <!-- Nav Links -->
+            <div class="nav-links" style="display: flex; gap: 2rem; align-items: center;">
+                <a href="index.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">Home</a>
+                <a href="about us.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">About Us</a>
+                <a href="programs.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">Programs</a>
+                <a href="gallery.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">Gallery</a>
+                <a href="contact.html" class="nav-link active" style="color: #009FE3; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid #009FE3; transition: all 0.15s ease; position: relative;">Contact</a>
+            </div>
+            
+            <!-- Hamburger (Mobile) -->
+            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" style="display: none; font-size: 1.5rem; color: #412222; cursor: pointer; padding: 0.5rem; background: none; border: none; transition: transform 0.15s ease;">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="padding: 5rem 0; background: linear-gradient(135deg, #009FE3 0%, #007bb0 100%);">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div class="contact-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+                
+                <!-- Contact Info -->
+                <div class="contact-info" style="color: #FFF5F0; animation: fadeIn 0.6s ease forwards;">
+                    <h2 style="font-family: 'Merriweather', serif; font-size: 2rem; margin-bottom: 2rem; color: #FFF5F0;">Get In Touch</h2>
+                    
+                    <div class="info-item" style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; transition: all 0.3s ease; cursor: default;">
+                        <i class="fas fa-map-marker-alt" style="color: #FDB913; font-size: 1.25rem; margin-top: 4px; flex-shrink: 0;"></i>
+                        <span style="font-size: 1rem; line-height: 1.5;">Mfangano Island, Homa Bay County, Kenya</span>
+                    </div>
+                    
+                    <div class="info-item" style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; transition: all 0.3s ease; cursor: default;">
+                        <i class="fas fa-phone" style="color: #FDB913; font-size: 1.25rem; margin-top: 4px; flex-shrink: 0;"></i>
+                        <span style="font-size: 1rem; line-height: 1.5;">+254 738677867</span>
+                    </div>
+                    
+                    <div class="info-item" style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; transition: all 0.3s ease; cursor: default;">
+                        <i class="fas fa-envelope" style="color: #FDB913; font-size: 1.25rem; margin-top: 4px; flex-shrink: 0;"></i>
+                        <span style="font-size: 1rem; line-height: 1.5;">ke027400104alfred@gmail.com</span>
+                    </div>
+                    
+                    <div class="info-item" style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; margin-bottom: 2rem; border-radius: 8px; transition: all 0.3s ease; cursor: default;">
+                        <i class="fas fa-clock" style="color: #FDB913; font-size: 1.25rem; margin-top: 4px; flex-shrink: 0;"></i>
+                        <span style="font-size: 1rem; line-height: 1.5;">Saturday: 7:30 AM - 3:30 PM<br><span style="font-size: 0.875rem; opacity: 0.9;">Closed Sundays & Public Holidays</span></span>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div style="margin-top: 2rem;">
+                        <h3 style="font-size: 1.125rem; margin-bottom: 1rem; color: #FFF5F0;">Follow Us</h3>
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="https://www.facebook.com/people/Ke0274-Pefa-Mfangano-Child-Development-Centre/100091733784364/" target="_blank" rel="noopener noreferrer" style="width: 40px; height: 40px; background: rgba(255, 245, 240, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #FFF5F0; text-decoration: none; transition: all 0.3s ease;">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                            </a>
+                           
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <form class="contact-form" id="contactForm" style="background: #FFF5F0; padding: 2.5rem; border-radius: 16px; box-shadow: 0 8px 24px rgba(65, 34, 34, 0.15); animation: fadeIn 0.6s ease 0.2s forwards;" novalidate>
+                    <h3 style="font-family: 'Merriweather', serif; font-size: 1.5rem; color: #412222; margin-bottom: 1.5rem;">Send Us a Message</h3>
+                    
+                    <div style="margin-bottom: 1.25rem;">
+                        <input type="text" placeholder="Parent's Name *" required 
+                               style="width: 100%; padding: 0.875rem 1rem; border: 2px solid #E8D5C4; border-radius: 8px; font-family: inherit; font-size: 1rem; color: #412222; background: #FFF9F5; transition: all 0.2s ease;">
+                    </div>
+                    
+                    <div style="margin-bottom: 1.25rem;">
+                        <input type="email" placeholder="Email Address *" required 
+                               style="width: 100%; padding: 0.875rem 1rem; border: 2px solid #E8D5C4; border-radius: 8px; font-family: inherit; font-size: 1rem; color: #412222; background: #FFF9F5; transition: all 0.2s ease;">
+                    </div>
+                    
+                    <div style="margin-bottom: 1.25rem;">
+                        <input type="tel" placeholder="Phone Number" 
+                               style="width: 100%; padding: 0.875rem 1rem; border: 2px solid #E8D5C4; border-radius: 8px; font-family: inherit; font-size: 1rem; color: #412222; background: #FFF9F5; transition: all 0.2s ease;">
+                    </div>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <textarea rows="4" placeholder="Message / Inquiry *" required 
+                                  style="width: 100%; padding: 0.875rem 1rem; border: 2px solid #E8D5C4; border-radius: 8px; font-family: inherit; font-size: 1rem; color: #412222; background: #FFF9F5; resize: vertical; transition: all 0.2s ease; min-height: 120px;"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-white" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 1rem 2rem; background: #009FE3; color: #FFF5F0; border: none; border-radius: 50px; font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 159, 227, 0.4);">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        Send Message
+                    </button>
+                    
+                    <!-- Success Message (hidden by default) -->
+                    <div id="formSuccess" style="display: none; margin-top: 1.5rem; padding: 1rem; background: #E8F5E9; border-radius: 8px; color: #2E7D32; text-align: center; font-weight: 500;">
+                        <i class="fas fa-check-circle" style="margin-right: 0.5rem;"></i>
+                        Thank you! We'll respond within 24-48 hours.
+                    </div>
+                </form>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer" style="background: #412222; color: #E8D5C4; padding: 3rem 0 1.5rem;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div class="footer-content" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #5c3a3a;">
+                
+                <div class="footer-info">
+                    <h4 style="color: #FFF5F0; margin-bottom: 0.5rem; font-size: 1.1rem;">Pefa Mfangano CDC</h4>
+                    <p style="margin-bottom: 0.25rem;">KE0274 • Compassion International Kenya</p>
+                    <p style="margin-bottom: 0.25rem;">Mfangano Island, Homa Bay County</p>
+                </div>
+                
+                <div class="footer-contact">
+                    <p style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;"><i class="fas fa-phone" style="color: #009FE3;"></i> +254 738677867</p>
+                    <p style="display: flex; align-items: center; gap: 0.5rem;"><i class="fas fa-envelope" style="color: #009FE3;"></i> ke027400104alfred@gmail.com</p>
+                </div>
+                
+            </div>
+            <div class="footer-bottom" style="text-align: center; padding-top: 1.5rem; border-top: 1px solid #5c3a3a; font-size: 0.875rem; color: #7a5252;">
+                <p>&copy; <span id="current-year">2026</span> Pefa Mfangano CDC. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // ===== Mobile Menu Toggle =====
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const icon = hamburger?.querySelector('i');
+        
+        hamburger?.addEventListener('click', function() {
+            const isActive = navLinks?.classList.toggle('active');
+            hamburger?.classList.toggle('active');
+            hamburger?.setAttribute('aria-expanded', isActive);
+            
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+            document.body.style.overflow = isActive ? 'hidden' : '';
+        });
+        
+        navLinks?.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks?.classList.remove('active');
+                hamburger?.classList.remove('active');
+                hamburger?.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+                if (icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+        
+        // ===== Form Submission =====
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        
+        contactForm?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple validation (add more as needed)
+            const inputs = this.querySelectorAll('input[required], textarea[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#D32F2F';
+                } else {
+                    input.style.borderColor = '#E8D5C4';
+                }
+            });
+            
+            if (isValid) {
+                // Show success message
+                if (formSuccess) {
+                    formSuccess.style.display = 'block';
+                    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                
+                // Reset form
+                this.reset();
+                
+                // Hide success after 5 seconds
+                setTimeout(() => {
+                    if (formSuccess) formSuccess.style.display = 'none';
+                }, 5000);
+                
+                console.log('✅ Form submitted successfully');
+            } else {
+                console.log('❌ Please fill in all required fields');
+            }
+        });
+        
+        // ===== Header Scroll Effect =====
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', function() {
+            if (header && window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 12px rgba(65, 34, 34, 0.12)';
+            } else if (header) {
+                header.style.boxShadow = '0 2px 4px rgba(65, 34, 34, 0.08)';
+            }
+        }, { passive: true });
+        
+        // ===== Dynamic Year =====
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+        
+        // ===== Input Focus Effects =====
+        document.querySelectorAll('.contact-form input, .contact-form textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.borderColor = '#009FE3';
+                this.style.boxShadow = '0 0 0 3px rgba(0, 159, 227, 0.2)';
+            });
+            input.addEventListener('blur', function() {
+                this.style.borderColor = '#E8D5C4';
+                this.style.boxShadow = 'none';
+            });
+        });
+        
+        console.log('✅ Contact Page Loaded');
+    });
+    </script>
+</body>
+</html>

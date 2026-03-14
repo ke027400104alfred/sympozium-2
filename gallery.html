@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | KE0274 PEFA Mfangano CDC</title>
+    
+    <!-- Google Fonts - Fixed URL (removed trailing spaces) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons - Fixed URL (removed trailing spaces) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Animations & Responsive (Required in <style> - cannot be inlined) -->
+    <style>
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { transform: scale(1); } to { transform: scale(1.1); } }
+        
+        /* Hover States (cannot be inlined) */
+        .logo:hover { color: #009FE3 !important; }
+        .nav-link:hover, .nav-link.active { color: #009FE3 !important; border-bottom-color: #009FE3 !important; }
+        .gallery-item:hover .overlay { opacity: 1 !important; }
+        .gallery-item:hover img { transform: scale(1.1) !important; }
+        .hamburger:hover { color: #009FE3 !important; transform: scale(1.1) !important; }
+        
+        /* Mobile Responsive (cannot be inlined) */
+        @media (max-width: 768px) {
+            .hamburger { display: block !important; }
+            .nav-links {
+                position: fixed !important; top: 80px !important; left: -100% !important;
+                width: 100% !important; height: calc(100vh - 80px) !important;
+                background: #FDF6F0 !important; flex-direction: column !important;
+                justify-content: center !important; align-items: center !important;
+                gap: 2rem !important; transition: left 0.3s ease !important;
+                box-shadow: 0 8px 24px rgba(65, 34, 34, 0.18) !important;
+                padding: 2rem !important;
+            }
+            .nav-links.active { left: 0 !important; }
+            .nav-link {
+                font-size: 1.25rem !important; padding: 1rem 0 !important;
+                border-bottom: 1px solid #E8D5C4 !important; width: 100% !important;
+                text-align: center !important;
+            }
+            .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important; }
+            .section-header { text-align: center !important; }
+        }
+        
+        /* Accessibility */
+        .nav-link:focus-visible, .hamburger:focus-visible, .gallery-item:focus-within {
+            outline: 3px solid #009FE3 !important; outline-offset: 2px !important;
+        }
+        
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    </style>
+</head>
+<body style="font-family: 'Poppins', sans-serif; color: #412222; line-height: 1.6; background: #FDF6F0; margin: 0; padding: 0; overflow-x: hidden;">
+
+    <!-- Navigation with Inline CSS -->
+    <header class="header" style="background: #FFF5F0; box-shadow: 0 2px 4px rgba(65, 34, 34, 0.08); position: sticky; top: 0; z-index: 1000; transition: box-shadow 0.3s ease;">
+        <nav class="navbar" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; max-width: 1200px; margin: 0 auto;">
+            
+            <!-- Logo -->
+            <a href="index.html" class="logo" style="font-family: 'Merriweather', serif; font-size: 1.25rem; font-weight: 700; color: #412222; text-decoration: none; display: flex; align-items: center; gap: 0.25rem; transition: color 0.15s ease;">
+                KE0274 PEFA Mfangano CDC<span style="color: #009FE3; font-size: 1.5rem; line-height: 1;">.</span>
+            </a>
+            
+            <!-- Nav Links -->
+            <div class="nav-links" style="display: flex; gap: 2rem; align-items: center;">
+                <a href="index.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">Home</a>
+                <a href="about us.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">About Us</a>
+                <a href="programs.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">Programs</a>
+                <a href="gallery.html" class="nav-link active" style="color: #009FE3; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid #009FE3; transition: all 0.15s ease; position: relative;">Gallery</a>
+                <a href="contact.html" class="nav-link" style="color: #5c3a3a; font-weight: 500; font-size: 1rem; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: all 0.15s ease; position: relative;">Contact</a>
+            </div>
+            
+            <!-- Hamburger (Mobile) -->
+            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" style="display: none; font-size: 1.5rem; color: #412222; cursor: pointer; padding: 0.5rem; background: none; border: none; transition: transform 0.15s ease;">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section" style="padding: 5rem 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            
+            <!-- Section Header -->
+            <div class="section-header" style="text-align: center; max-width: 700px; margin: 0 auto 3rem; animation: fadeIn 0.6s ease forwards;">
+                <h4 class="sub-heading" style="color: #009FE3; font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;"></h4>
+                <h2 style="font-family: 'Merriweather', serif; font-size: 2rem; color: #412222; margin-bottom: 0.5rem;">Photo Gallery</h2>
+                <p style="color: #7a5252; font-size: 1.125rem;">Glimpses of learning, play, and growth at Pefa Mfangano CDC</p>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); cursor: pointer; animation: fadeIn 0.6s ease 0.1s backwards;" tabindex="0">
+                    <img src="471050455_514722551595533_8820225799696346436_n.jpg" 
+                         alt="Children learning in classroom at Pefa Mfangano CDC" 
+                         loading="lazy"
+                         style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.6s ease;">
+                    <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 123, 176, 0.9), rgba(0, 159, 227, 0.7)); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease;">
+                        <h3 style="color: #FFF5F0; font-family: 'Merriweather', serif; font-size: 1.25rem; margin: 0; transform: translateY(10px); transition: transform 0.3s ease;">Environmental Conservation</h3>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); cursor: pointer; animation: fadeIn 0.6s ease 0.2s backwards;" tabindex="0">
+                    <img src="489818951_122123389304657174_824942474801376384_n.jpg" 
+                         alt="Children playing at Pefa Mfangano playground" 
+                         loading="lazy"
+                         style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.6s ease;">
+                    <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 123, 176, 0.9), rgba(0, 159, 227, 0.7)); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease;">
+                        <h3 style="color: #FFF5F0; font-family: 'Merriweather', serif; font-size: 1.25rem; margin: 0; transform: translateY(10px); transition: transform 0.3s ease;">Play Area</h3>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); cursor: pointer; animation: fadeIn 0.6s ease 0.3s backwards;" tabindex="0">
+                    <img src="download.jpg" 
+                         alt="Students engaged in learning activities" 
+                         loading="lazy"
+                         style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.6s ease;">
+                    <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 123, 176, 0.9), rgba(0, 159, 227, 0.7)); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease;">
+                        <h3 style="color: #FFF5F0; font-family: 'Merriweather', serif; font-size: 1.25rem; margin: 0; transform: translateY(10px); transition: transform 0.3s ease;">Learning Time</h3>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); cursor: pointer; animation: fadeIn 0.6s ease 0.4s backwards;" tabindex="0">
+                    <img src="615959170_122150315900657174_6316223400884854573_n.jpg" 
+                         alt="Children doing creative art activities" 
+                         loading="lazy"
+                         style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.6s ease;">
+                    <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 123, 176, 0.9), rgba(0, 159, 227, 0.7)); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease;">
+                        <h3 style="color: #FFF5F0; font-family: 'Merriweather', serif; font-size: 1.25rem; margin: 0; transform: translateY(10px); transition: transform 0.3s ease;">Creative Activities</h3>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); cursor: pointer; animation: fadeIn 0.6s ease 0.5s backwards;" tabindex="0">
+                    <img src="493310892_1124847829656456_5449535700742266524_n.jpg" 
+                         alt="Group photo of Pefa Mfangano students" 
+                         loading="lazy"
+                         style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.6s ease;">
+                    <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 123, 176, 0.9), rgba(0, 159, 227, 0.7)); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease;">
+                        <h3 style="color: #FFF5F0; font-family: 'Merriweather', serif; font-size: 1.25rem; margin: 0; transform: translateY(10px); transition: transform 0.3s ease;">Our Participants</h3>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); cursor: pointer; animation: fadeIn 0.6s ease 0.6s backwards;" tabindex="0">
+                    <img src="489956640_122123323892657174_6043311763237567894_n.jpg" 
+                         alt="Children reading books during story time" 
+                         loading="lazy"
+                         style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.6s ease;">
+                    <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 123, 176, 0.9), rgba(0, 159, 227, 0.7)); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease;">
+                        <h3 style="color: #FFF5F0; font-family: 'Merriweather', serif; font-size: 1.25rem; margin: 0; transform: translateY(10px); transition: transform 0.3s ease;">Prayer Time</h3>
+                    </div>
+                </div>
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); cursor: pointer; animation: fadeIn 0.6s ease 0.4s backwards;" tabindex="0">
+                    <img src="582527368_122145406226657174_5593001465959584823_n.jpg" 
+                         alt="Children doing creative art activities" 
+                         loading="lazy"
+                         style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.6s ease;">
+                    <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 123, 176, 0.9), rgba(0, 159, 227, 0.7)); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease;">
+                        <h3 style="color: #FFF5F0; font-family: 'Merriweather', serif; font-size: 1.25rem; margin: 0; transform: translateY(10px); transition: transform 0.3s ease;">Creative Activities</h3>
+                    </div>
+                </div><!-- Gallery Item 8 -->
+                <div class="gallery-item" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); cursor: pointer; animation: fadeIn 0.6s ease 0.4s backwards;" tabindex="0">
+                    <img src="download%20(3).jpg" 
+                         alt="Children doing creative art activities" 
+                         loading="lazy"
+                         style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.6s ease;">
+                    <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 123, 176, 0.9), rgba(0, 159, 227, 0.7)); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease;">
+                        <h3 style="color: #FFF5F0; font-family: 'Merriweather', serif; font-size: 1.25rem; margin: 0; transform: translateY(10px); transition: transform 0.3s ease;">Creative Activities</h3>
+                    </div>
+                </div>
+                <div class="gallery-item" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(65, 34, 34, 0.08); cursor: pointer; animation: fadeIn 0.6s ease 0.4s backwards;" tabindex="0">
+                    <img src="download%20(1).jpg" 
+                         alt="Children doing creative art activities" 
+                         loading="lazy"
+                         style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform 0.6s ease;">
+                    <div class="overlay" style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 123, 176, 0.9), rgba(0, 159, 227, 0.7)); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0; transition: opacity 0.3s ease;">
+                        <h3 style="color: #FFF5F0; font-family: 'Merriweather', serif; font-size: 1.25rem; margin: 0; transform: translateY(10px); transition: transform 0.3s ease;">Our Project</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" style="background: #412222; color: #E8D5C4; padding: 3rem 0 1.5rem;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div class="footer-content" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #5c3a3a;">
+                
+                <div class="footer-info">
+                    <h4 style="color: #FFF5F0; margin-bottom: 0.5rem; font-size: 1.1rem;">Pefa Mfangano CDC</h4>
+                    <p style="margin-bottom: 0.25rem;">KE0274 • Compassion International Kenya</p>
+                    <p style="margin-bottom: 0.25rem;">Mfangano Island, Homa Bay County</p>
+                </div>
+                
+                <div class="footer-contact">
+                    <p style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;"><i class="fas fa-phone" style="color: #009FE3;"></i> +254 738677867</p>
+                    <p style="display: flex; align-items: center; gap: 0.5rem;"><i class="fas fa-envelope" style="color: #009FE3;"></i> ke027400104alfred@gmail.com</p>
+                </div>
+                
+            </div>
+            <div class="footer-bottom" style="text-align: center; padding-top: 1.5rem; border-top: 1px solid #5c3a3a; font-size: 0.875rem; color: #7a5252;">
+                <p>&copy; <span id="current-year">2026</span> Pefa Mfangano CDC. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // ===== Mobile Menu Toggle =====
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const icon = hamburger?.querySelector('i');
+        
+        hamburger?.addEventListener('click', function() {
+            const isActive = navLinks?.classList.toggle('active');
+            hamburger?.classList.toggle('active');
+            hamburger?.setAttribute('aria-expanded', isActive);
+            
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+            document.body.style.overflow = isActive ? 'hidden' : '';
+        });
+        
+        navLinks?.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks?.classList.remove('active');
+                hamburger?.classList.remove('active');
+                hamburger?.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+                if (icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+        
+        // ===== Header Scroll Effect =====
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', function() {
+            if (header && window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 12px rgba(65, 34, 34, 0.12)';
+            } else if (header) {
+                header.style.boxShadow = '0 2px 4px rgba(65, 34, 34, 0.08)';
+            }
+        }, { passive: true });
+        
+        // ===== Dynamic Year =====
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+        
+        // ===== Keyboard Navigation for Gallery Items =====
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const overlay = this.querySelector('.overlay');
+                    if (overlay) {
+                        overlay.style.opacity = overlay.style.opacity === '1' ? '0' : '1';
+                    }
+                }
+            });
+        });
+        
+        console.log('✅ Gallery Page Loaded');
+    });
+    </script>
+</body>
+</html>
